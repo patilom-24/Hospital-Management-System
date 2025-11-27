@@ -1,0 +1,160 @@
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0"
+         metadata-complete="true">
+
+
+
+    <display-name>Om&apos;s Web Application</display-name>
+    
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <!-- Add other welcome files as needed -->
+    </welcome-file-list>
+
+    <servlet>
+        <servlet-name>adminLogin</servlet-name>
+        <servlet-class>com.hms.admin.servlet.AdminLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>adminLogin</servlet-name>
+        <url-pattern>/adminLogin</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>adminLogout</servlet-name>
+        <servlet-class>com.hms.admin.servlet.AdminLogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>adminLogout</servlet-name>
+        <url-pattern>/adminLogout</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>deleteDoctor</servlet-name>
+        <servlet-class>com.hms.admin.servlet.DeleteDoctorServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>deleteDoctor</servlet-name>
+        <url-pattern>/deleteDoctor</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>addDoctor</servlet-name>
+        <servlet-class>com.hms.admin.servlet.DoctorServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>addDoctor</servlet-name>
+        <url-pattern>/addDoctor</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>addSpecialist</servlet-name>
+        <servlet-class>com.hms.admin.servlet.SpecialistServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>addSpecialist</servlet-name>
+        <url-pattern>/addSpecialist</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>updateDoctor</servlet-name>
+        <servlet-class>com.hms.admin.servlet.UpdateDoctorServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>updateDoctor</servlet-name>
+        <url-pattern>/updateDoctor</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>doctorChangePassword</servlet-name>
+        <servlet-class>com.hms.doctor.servlet.DoctorChangePassword</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>doctorChangePassword</servlet-name>
+        <url-pattern>/doctorChangePassword</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>doctorEditProfile</servlet-name>
+        <servlet-class>com.hms.doctor.servlet.DoctorEditProfileServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>doctorEditProfile</servlet-name>
+        <url-pattern>/doctorEditProfile</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>doctorLogin</servlet-name>
+        <servlet-class>com.hms.doctor.servlet.DoctorLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>doctorLogin</servlet-name>
+        <url-pattern>/doctorLogin</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>doctorLogout</servlet-name>
+        <servlet-class>com.hms.doctor.servlet.DoctorLogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>doctorLogout</servlet-name>
+        <url-pattern>/doctorLogout</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>updateStatus</servlet-name>
+        <servlet-class>com.hms.doctor.servlet.UpdateStatus</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>updateStatus</servlet-name>
+        <url-pattern>/updateStatus</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>addAppointment</servlet-name>
+        <servlet-class>com.hms.user.servlet.AppointmentServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>addAppointment</servlet-name>
+        <url-pattern>/addAppointment</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>userChangePassword</servlet-name>
+        <servlet-class>com.hms.user.servlet.ChangePasswordServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>userChangePassword</servlet-name>
+        <url-pattern>/userChangePassword</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>userLogin</servlet-name>
+        <servlet-class>com.hms.user.servlet.UserLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>userLogin</servlet-name>
+        <url-pattern>/userLogin</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>userLogout</servlet-name>
+        <servlet-class>com.hms.user.servlet.UserLogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>userLogout</servlet-name>
+        <url-pattern>/userLogout</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>user_register</servlet-name>
+        <servlet-class>com.hms.user.servlet.UserRegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>user_register</servlet-name>
+        <url-pattern>/user_register</url-pattern>
+    </servlet-mapping>    
+
+</web-app>

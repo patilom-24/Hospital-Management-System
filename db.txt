@@ -1,0 +1,87 @@
+CREATE TABLE doctor (
+    id INT AUTO_INCREMENT PRIMARY KEY,        -- Unique identifier for each doctor
+    fullName VARCHAR(255) NOT NULL,           -- Doctor's full name
+    dateOfBirth DATE NOT NULL,                -- Doctor's date of birth
+    qualification VARCHAR(255) NOT NULL,      -- Qualification of the doctor
+    specialist VARCHAR(255) NOT NULL,         -- Specialization of the doctor
+    email VARCHAR(255) UNIQUE NOT NULL,       -- Unique email for the doctor
+    phone VARCHAR(15) NOT NULL,               -- Phone number
+    password VARCHAR(255) NOT NULL            -- Password (should be hashed)
+);
+
+CREATE TABLE user_details (
+    id INT AUTO_INCREMENT PRIMARY KEY,       -- Unique identifier for each user
+    fullName VARCHAR(255) NOT NULL,          -- Full name of the user
+    email VARCHAR(255) UNIQUE NOT NULL,      -- Unique email for the user
+    phone VARCHAR(15) NOT NULL,              -- Phone number of the user
+    password VARCHAR(255) NOT NULL           -- Password (should be hashed)
+);
+
+CREATE TABLE appointment (
+    id INT AUTO_INCREMENT PRIMARY KEY,          -- Unique identifier for each appointment
+    userId INT NOT NULL,                        -- Reference to the user who booked the appointment
+    fullName VARCHAR(255) NOT NULL,             -- Full name of the user
+    gender ENUM('Male', 'Female', 'Other') NOT NULL,  -- Gender of the user
+    age INT NOT NULL,                           -- Age of the user
+    appointmentDate DATE NOT NULL,              -- Date of the appointment
+    email VARCHAR(255) NOT NULL,                -- User's email
+    phone VARCHAR(15) NOT NULL,                 -- User's phone number
+    diseases VARCHAR(255) NOT NULL,             -- Diseases or symptoms reported
+    doctorId INT NOT NULL,                      -- Reference to the doctor handling the appointment
+    address VARCHAR(500) NOT NULL,              -- User's address
+    status VARCHAR(255) DEFAULT 'Pending',      -- Status of the appointment (default is 'Pending')
+    FOREIGN KEY (doctorId) REFERENCES doctor(id) ON DELETE CASCADE,  -- Cascades deletion of appointments if a doctor is deleted
+    FOREIGN KEY (userId) REFERENCES user_details(id) ON DELETE CASCADE  -- Cascades deletion of appointments if a user is deleted
+);
+CREATE TABLE specialist (
+    id INT AUTO_INCREMENT PRIMARY KEY,       -- Unique identifier for each specialization
+    name VARCHAR(255) NOT NULL UNIQUE        -- Name of the specialization (must be unique)
+);
+INSERT INTO doctor (fullName, dateOfBirth, qualification, specialist, email, phone, password) VALUES
+('Dr. Arjun Sharma', '1980-05-15', 'MBBS, MD', 'Cardiologist', 'arjun.sharma@hms.com', '9876543210', 'password123'),
+('Dr. Priya Menon', '1985-11-22', 'MBBS, MS', 'Neurologist', 'priya.menon@hms.com', '9876543211', 'password123'),
+('Dr. Rajesh Verma', '1978-03-10', 'MBBS, MD', 'Orthopedic', 'rajesh.verma@hms.com', '9876543212', 'password123'),
+('Dr. Kavita Deshmukh', '1983-07-19', 'MBBS, MS', 'Gynecologist', 'kavita.deshmukh@hms.com', '9876543213', 'password123'),
+('Dr. Sameer Patil', '1982-01-08', 'MBBS, MD', 'Dermatologist', 'sameer.patil@hms.com', '9876543214', 'password123'),
+('Dr. Nisha Iyer', '1986-04-25', 'MBBS, MD', 'Pediatrician', 'nisha.iyer@hms.com', '9876543215', 'password123'),
+('Dr. Anil Kumar', '1975-09-30', 'MBBS, MS', 'Surgeon', 'anil.kumar@hms.com', '9876543216', 'password123'),
+('Dr. Sneha Rao', '1988-06-12', 'MBBS, MD', 'ENT Specialist', 'sneha.rao@hms.com', '9876543217', 'password123'),
+('Dr. Vikram Singh', '1981-02-18', 'MBBS, MD', 'Radiologist', 'vikram.singh@hms.com', '9876543218', 'password123'),
+('Dr. Ritu Gupta', '1984-12-05', 'MBBS, MD', 'Psychiatrist', 'ritu.gupta@hms.com', '9876543219', 'password123');
+
+INSERT INTO user_details (fullName, email, phone, password) VALUES
+('Amit Joshi', 'amit.joshi@gmail.com', '9876543220', 'password123'),
+('Sneha Sharma', 'sneha.sharma@gmail.com', '9876543221', 'password123'),
+('Ravi Patel', 'ravi.patel@gmail.com', '9876543222', 'password123'),
+('Pooja Desai', 'pooja.desai@gmail.com', '9876543223', 'password123'),
+('Ankit Jain', 'ankit.jain@gmail.com', '9876543224', 'password123'),
+('Meena Nair', 'meena.nair@gmail.com', '9876543225', 'password123'),
+('Rahul Singh', 'rahul.singh@gmail.com', '9876543226', 'password123'),
+('Kavya Kapoor', 'kavya.kapoor@gmail.com', '9876543227', 'password123'),
+('Aditya Malhotra', 'aditya.malhotra@gmail.com', '9876543228', 'password123'),
+('Neha Sinha', 'neha.sinha@gmail.com', '9876543229', 'password123');
+
+INSERT INTO appointment (userId, fullName, gender, age, appointmentDate, email, phone, diseases, doctorId, address, status) VALUES
+(1, 'Amit Joshi', 'Male', 32, '2024-12-01', 'amit.joshi@gmail.com', '9876543220', 'Fever', 1, 'Mumbai, Maharashtra', 'Confirmed'),
+(2, 'Sneha Sharma', 'Female', 28, '2024-12-02', 'sneha.sharma@gmail.com', '9876543221', 'Headache', 2, 'Pune, Maharashtra', 'Pending'),
+(3, 'Ravi Patel', 'Male', 45, '2024-12-03', 'ravi.patel@gmail.com', '9876543222', 'Back Pain', 3, 'Ahmedabad, Gujarat', 'Confirmed'),
+(4, 'Pooja Desai', 'Female', 35, '2024-12-04', 'pooja.desai@gmail.com', '9876543223', 'Pregnancy Checkup', 4, 'Surat, Gujarat', 'Pending'),
+(5, 'Ankit Jain', 'Male', 40, '2024-12-05', 'ankit.jain@gmail.com', '9876543224', 'Skin Allergy', 5, 'Bangalore, Karnataka', 'Confirmed'),
+(6, 'Meena Nair', 'Female', 50, '2024-12-06', 'meena.nair@gmail.com', '9876543225', 'Fever', 6, 'Kochi, Kerala', 'Cancelled'),
+(7, 'Rahul Singh', 'Male', 29, '2024-12-07', 'rahul.singh@gmail.com', '9876543226', 'Minor Surgery', 7, 'Delhi, Delhi', 'Pending'),
+(8, 'Kavya Kapoor', 'Female', 23, '2024-12-08', 'kavya.kapoor@gmail.com', '9876543227', 'Ear Infection', 8, 'Jaipur, Rajasthan', 'Confirmed'),
+(9, 'Aditya Malhotra', 'Male', 38, '2024-12-09', 'aditya.malhotra@gmail.com', '9876543228', 'X-Ray', 9, 'Chandigarh, Punjab', 'Pending'),
+(10, 'Neha Sinha', 'Female', 33, '2024-12-10', 'neha.sinha@gmail.com', '9876543229', 'Depression', 10, 'Lucknow, Uttar Pradesh', 'Confirmed');
+
+
+INSERT INTO specialist (name) VALUES
+('Cardiologist'),
+('Neurologist'),
+('Orthopedic'),
+('Gynecologist'),
+('Dermatologist'),
+('Pediatrician'),
+('Surgeon'),
+('ENT Specialist'),
+('Radiologist'),
+('Psychiatrist');
